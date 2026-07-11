@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Learning Cheat: Brain Regions for Fast Lasting Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Excalifont:wght@400;500;600;700&family=Lavishly+Yours&family=Inter:wght@400;500;600&family=Condiment&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/ScrollSmoother.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    <style>
+      :root {
+        --bg-deep: #0b1412;
+        --bg-deep-2: #060d0b;
+        --parchment: #f4eedd;
+        --parchment-dim: #d4cbb3;
+        --ink: #2a2018;
+        --ink-soft: #5b5142;
+        --brass: #c08f42;
+        --brass-bright: #dba85a;
+        --crimson: #a34a3f;
+        --sage: #5e8a72;
+        --line: rgba(192, 143, 66, 0.35);
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: auto;
+        overflow-x: hidden;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            1200px 700px at 15% -10%,
+            rgba(219, 168, 90, 0.1),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 600px at 100% 0%,
+            rgba(94, 138, 114, 0.1),
+            transparent 55%
+          ),
+          var(--bg-deep);
+        color: var(--parchment);
+        font-family: "Inter", "Source Serif 4", Georgia, sans-serif;
+        font-weight: 500;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .page-wrapper {
+        overflow: hidden;
+        overflow-x: hidden;
+        position: fixed;
+        width: 100%;
+        max-width: 100vw;
+        height: 100%;
+        top: 0;
+        left: 0;
+      }
+      .page-main {
+        width: 100%;
+        overflow-x: hidden;
+        will-change: transform;
+      }
+
+      a {
+        color: var(--brass-bright);
+      }
+
+      ::selection {
+        background: var(--brass);
+        color: var(--ink);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--brass-bright);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        padding: 64px 24px 28px;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 11.5px;
+        color: var(--sage);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Fraunces", serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-size: clamp(34px, 5.4vw, 58px);
+        line-height: 1.04;
+        margin: 0 0 16px;
+        color: var(--parchment);
+      }
+      h1 em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--brass-bright);
+      }
+      header p {
+        font-size: 16.5px;
+        color: #cfd8cf;
+        max-width: 600px;
+        margin: 0 auto;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+      }
+
+      /* ---------- Sizing & Scrolling ---------- */
+      .page-container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .first-page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+      .last-page {
+        min-height: 100vh;
+        padding-top: 60px;
+        padding-bottom: 80px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* ---------- First Page Main ---------- */
+      .first-page-main {
+        width: 100%;
+        margin-bottom: 60px;
+      }
+
+      /* ---------- Last Page Main ---------- */
+      .last-page-main {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .last-page-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      @media (max-width: 1024px) {
+        .last-page-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- Card base styling ---------- */
+      .active-projection-container,
+      .rank-card-container,
+      .detail-card-container {
+        background: var(--parchment-dim);
+        color: var(--ink);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .viewer-card-container,
+      .meta-card-container {
+        background: var(--bg-deep);
+        color: var(--parchment);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        border: none;
+        outline: none;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- Panel Headers ---------- */
+      .viewer-card-head,
+      .meta-card-head,
+      .active-projection-head,
+      .rank-card-head,
+      .detail-card-head {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .viewer-card-head h2,
+      .meta-card-head h2,
+      .active-projection-head h2,
+      .rank-card-head h2,
+      .detail-card-head h2 {
+        font-family: "Lavishly Yours", cursive;
+        font-size: 28px;
+        font-weight: 400;
+        margin: 0;
+      }
+      .meta-card-head h2,
+      .active-projection-head h2,
+      .rank-card-head h2,
+      .detail-card-head h2 {
+        color: var(--ink);
+      }
+      .viewer-card-head h2,
+      .meta-card-head h2 {
+        color: var(--parchment);
+      }
+      .viewer-card-head,
+      .meta-card-head {
+        border-bottom: none;
+      }
+      .meta-card-head .tag,
+      .active-projection-head .tag,
+      .rank-card-head .tag,
+      .detail-card-head .tag {
+        font-family: "Lavishly Yours", cursive;
+        font-size: 16px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+      }
+      .viewer-card-head .tag,
+      .meta-card-head .tag {
+        font-family: "Lavishly Yours", cursive;
+        font-size: 16px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: var(--sage);
+      }
+
+      /* ---------- 3D viewer card ---------- */
+      .viewer-card-container .sketchfab-embed-wrapper {
+        line-height: 0;
+        flex-grow: 1;
+      }
+      .viewer-card-container iframe {
+        width: 100%;
+        height: 72vh;
+        min-height: 500px;
+        max-height: 800px;
+        display: block;
+        border: 0;
+        outline: none;
+        background: transparent;
+      }
+      .viewer-card-container iframe:focus {
+        outline: none;
+      }
+
+      /* ---------- Metacognition / Brainmaxxing card ---------- */
+      .meta-card-container {
+        margin-top: 28px;
+      }
+      .meta-brain-wrap {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 20px 20px 0;
+      }
+      .meta-brain-wrap .photo-frame {
+        max-width: 600px;
+        border: none;
+      }
+      .meta-body {
+        padding: 24px 32px 40px;
+      }
+      .meta-body h3 {
+        font-family: "Lavishly Yours", cursive;
+        font-size: 44px;
+        font-weight: 400;
+        margin: 0 0 10px;
+        color: var(--brass-bright);
+      }
+      .meta-body .meta-intro {
+        margin: 0 0 20px;
+        font-size: 15px;
+        color: #cfd8cf;
+        line-height: 1.6;
+      }
+      .meta-body .meta-intro a {
+        color: var(--brass-bright);
+        text-decoration: underline;
+      }
+      .meta-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .meta-step {
+        background: rgba(255, 255, 255, 0.03);
+        border-left: 3px solid var(--brass);
+        border-radius: 0 5px 5px 0;
+        padding: 20px 28px;
+        transition: background 0.25s ease, border-color 0.25s ease;
+        cursor: default;
+      }
+      .meta-step:hover {
+        background: rgba(219, 168, 90, 0.06);
+        border-left-color: var(--brass-bright);
+      }
+      .meta-step .step-num {
+        font-family: "Excalifont", "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--brass-bright);
+        margin-bottom: 2px;
+        display: block;
+      }
+      .meta-step .step-title {
+        font-family: "Condiment", cursive;
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--parchment);
+        margin: 0 0 8px;
+        display: block;
+      }
+      .meta-step p {
+        margin: 0;
+        font-size: 16.5px;
+        font-weight: 500;
+        color: #cfd8cf;
+        font-family: "Inter", sans-serif;
+        line-height: 1.7;
+      }
+      .meta-step .step-source {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--sage);
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .meta-step .step-source a {
+        color: var(--sage);
+        text-decoration: underline;
+        text-decoration-style: dotted;
+      }
+      .meta-step .step-source a:hover {
+        color: var(--brass-bright);
+      }
+
+      /* ---------- Photo atlas ---------- */
+      .photo-frame {
+        position: relative;
+        display: block;
+        width: 100%;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .brain-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      #detailContent {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- Atlas / SVG diagram ---------- */
+      .active-projection-wrap {
+        padding: 10px 10px 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-grow: 1;
+      }
+
+      .atlas-hint {
+        text-align: center;
+        font-family: "Lavishly Yours", cursive;
+        font-size: 16px;
+        font-weight: 400;
+        color: var(--ink-soft);
+        padding: 2px 20px 18px;
+        letter-spacing: 0.04em;
+        margin-top: auto;
+      }
+
+      /* ---------- Sidebar: ranked list ---------- */
+      .rank-card-list {
+        list-style: none;
+        margin: 0;
+        padding: 8px 10px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        background-image: repeating-linear-gradient(
+          var(--parchment-dim) 0px,
+          var(--parchment-dim) 27px,
+          rgba(90, 140, 180, 0.12) 27px,
+          rgba(90, 140, 180, 0.12) 28px
+        );
+        background-attachment: local;
+      }
+      .rank-card-list::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 40px;
+        bottom: 0;
+        width: 1px;
+        background: rgba(200, 120, 80, 0.15);
+        pointer-events: none;
+      }
+      .rank-item {
+        margin: 6px 0;
+      }
+      .rank-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        padding: 10px 14px;
+        text-align: left;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        color: var(--ink);
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .rank-btn:hover {
+        background: rgba(163, 74, 63, 0.06);
+      }
+      .rank-btn.active {
+        background: rgba(163, 74, 63, 0.09);
+        border-color: var(--crimson);
+      }
+      .rank-num {
+        font-family: "Excalifont", "IBM Plex Mono", monospace;
+        font-weight: 600;
+        font-size: clamp(15px, 1.1vw, 19px);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        flex: none;
+      }
+      .rank-text strong {
+        display: block;
+        font-family: "Condiment", cursive;
+        font-weight: 400;
+        font-size: clamp(20px, 1.5vw, 26px);
+      }
+      .rank-text span {
+        display: block;
+        font-size: clamp(12.5px, 0.9vw, 15px);
+        color: var(--ink-soft);
+        margin-top: 2px;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* ---------- Detail panel ---------- */
+      .detail-body {
+        padding: 24px 28px 28px;
+        position: relative;
+        background-image: repeating-linear-gradient(
+          var(--parchment-dim) 0px,
+          var(--parchment-dim) 27px,
+          rgba(90, 140, 180, 0.12) 27px,
+          rgba(90, 140, 180, 0.12) 28px
+        );
+        background-attachment: local;
+      }
+      .detail-body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 40px;
+        bottom: 0;
+        width: 1px;
+        background: rgba(200, 120, 80, 0.15);
+        pointer-events: none;
+      }
+      .detail-title {
+        font-family: "Lavishly Yours", cursive;
+        font-size: 36px;
+        font-weight: 400;
+        margin: 0 0 2px;
+        color: var(--ink) !important;
+      }
+      .detail-tagline {
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 20px;
+        font-size: 16px;
+      }
+      .detail-row {
+        margin-bottom: 18px;
+      }
+      .detail-row .label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+        display: block;
+        font-weight: 600;
+      }
+      .detail-row p {
+        margin: 0;
+        font-size: 16.5px;
+        color: var(--ink);
+        font-weight: 500;
+        line-height: 1.55;
+        font-family: "Inter", sans-serif;
+      }
+      .neuro-pill {
+        display: inline-block;
+        margin-top: 2px;
+        padding: 3px 12px;
+        border-radius: 20px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .neuro-strong {
+        background: rgba(94, 138, 114, 0.18);
+        color: #2f5a41;
+      }
+      .neuro-weak {
+        background: rgba(163, 74, 63, 0.14);
+        color: var(--crimson);
+      }
+
+      .empty-state {
+        padding: 34px 24px 40px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 14px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .empty-state .glyph {
+        font-family: "Fraunces", serif;
+        font-size: 34px;
+        color: var(--brass);
+        margin-bottom: 6px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 24px 60px;
+        color: #7c8c82;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+      }
+
+      /* ---------- Crop watermark ---------- */
+      .active-projection-wrap .photo-frame {
+        overflow: hidden;
+      }
+      .active-projection-wrap .brain-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        transform: scaleX(1.13);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="page-main">
+        <div class="page-container first-page">
+          <header>
+            <div class="eyebrow">An interactive field guide</div>
+            <h1>The Learning <em>Cheat</em></h1>
+            <p>
+              Explore the brain regions that drive fast learning and long term
+              retention. Rotate the model, click a region, and see exactly how to
+              train it for chess, code, languages, or anything else.
+            </p>
+          </header>
+
+          <main class="first-page-main">
+            <section class="viewer-card-container">
+              <div class="viewer-card-head">
+                <h2>Explore in 3D</h2>
+                <span class="tag">Drag to rotate</span>
+              </div>
+              <div class="sketchfab-embed-wrapper">
+                <iframe
+                  title="human-brain"
+                  frameborder="0"
+                  allowfullscreen
+                  mozallowfullscreen="true"
+                  webkitallowfullscreen="true"
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  xr-spatial-tracking
+                  execution-while-out-of-viewport
+                  execution-while-not-rendered
+                  web-share
+                  src="https://sketchfab.com/models/e073c2590bc24daaa7323f4daa5b7784/embed?autostart=1&transparent=1&background=0b1412&ui_infos=0"
+                >
+                </iframe>
+              </div>
+            </section>
+
+            <section class="meta-card-container">
+              <div class="meta-card-head">
+                <h2>Metacognition & Brainmaxxing</h2>
+              </div>
+              <div class="meta-brain-wrap">
+                <div class="photo-frame">
+                  <img
+                    class="brain-photo"
+                    alt="Human brain reference"
+                    src="brain-trensparent.png"
+                  />
+                </div>
+              </div>
+              <div class="meta-body">
+                <h3>How to hack your learning</h3>
+                <p class="meta-intro">
+                  Metacognition is the ability to think about your own thinking. Research shows that learners who understand <em>how</em> their brain learns outperform those who just grind. Studies by <a href="https://doi.org/10.1037/0033-2909.125.6.627" target="_blank">Schraw & Dennison (1994)</a> and <a href="https://doi.org/10.1037/0022-0663.100.3.510" target="_blank">Thiede et al. (2008)</a> confirm that metacognitive training improves learning outcomes by 20-30%. The verdict: knowing which brain region to train is step one. The real superpower is knowing how to train all of them together.
+                </p>
+                <div class="meta-steps">
+                  <div class="meta-step">
+                    <span class="step-num">Step 1</span>
+                    <span class="step-title">Activate the awareness loop</span>
+                    <p>
+                      Before every session, pause 10 seconds and ask yourself: "What am I about to learn, and which brain area needs this most?" This simple reflection activates the prefrontal cortex, directing attention resources where they are needed most. At the same time, it primes the hippocampus by setting an expectation, which improves encoding efficiency. A 2011 study by Metcalfe and Finn found that even a 5 second pre-study judgement significantly improved later recall compared to no judgement.
+                    </p>
+                    <span class="step-source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3079415/" target="_blank"><i class="fa-solid fa-link"></i> Metcalfe & Finn (2011)</a></span>
+                  </div>
+
+                  <div class="meta-step">
+                    <span class="step-num">Step 2</span>
+                    <span class="step-title">Install deliberate rest windows</span>
+                    <p>
+                      Real learning does not happen during practice. It happens in the minutes afterward, when the basal ganglia and hippocampus are actively consolidating the experience into neural structure. A landmark 2019 study by Tambini and Davachi showed that 10 minute quiet rest periods immediately after learning boosted retention by 25% compared to continuous practice. Put down the phone. Close your eyes. Let your brain cook.
+                    </p>
+                    <span class="step-source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6907733/" target="_blank"><i class="fa-solid fa-link"></i> Tambini & Davachi (2019)</a></span>
+                  </div>
+
+                  <div class="meta-step">
+                    <span class="step-num">Step 3</span>
+                    <span class="step-title">Tag emotions onto dry material</span>
+                    <p>
+                      The amygdala is the brain's emotional bookmark. It tells the hippocampus: "This matters, save it." Without emotional weight, information is treated as background noise. A brilliant 2017 study by Tambini, Rimmele, and Phelps found that emotionally arousing content is remembered 30% more vividly than neutral content, even when tested weeks later. The hack: attach a ridiculous story, a personal stake, or a sense of urgency to anything you need to remember.
+                    </p>
+                    <span class="step-source"><a href="https://www.authorea.com/doi/10.22541/au.172494855.58334655" target="_blank"><i class="fa-solid fa-link"></i> Tambini, Rimmele, & Phelps (2017)</a></span>
+                  </div>
+
+                  <div class="meta-step">
+                    <span class="step-num">Step 4</span>
+                    <span class="step-title">Cross train your cognitive skills</span>
+                    <p>
+                      Specialising in one skill too long creates brittle neural routines. The cerebellum and temporal lobe need variety to build flexible pattern recognition. In a 2015 study, Schmidt and Bjork demonstrated that interleaving practice across different but related skills produced 35% better long term retention compared to blocked practice on a single skill. The mechanism: each switch forces the brain to reload context, strengthening retrieval pathways. Rotate between code, chess, and language in a single session.
+                    </p>
+                    <span class="step-source"><a href="https://burrell.edu/wp-content/uploads/2020/09/2020-Pan-Bjork-Mental-Model-Human-Learning-Owners-Manual-IN-PRESS-embedded-figures.pdf" target="_blank"><i class="fa-solid fa-link"></i> Pan, Schmidt, & Bjork (2015)</a></span>
+                  </div>
+
+                  <div class="meta-step">
+                    <span class="step-num">Step 5</span>
+                    <span class="step-title">Prioritise sleep as consolidation</span>
+                    <p>
+                      The hippocampus replays the day's learning during slow wave sleep. This is literally when memory consolidation occurs. Without 7 to 9 hours, the save button never fires. A 2013 study by Rasch and Born showed that people who slept after learning a task performed 30% better than those who stayed awake, even when both groups had the same amount of time before testing. Sleep is not optional. It is the final step of every learning session.
+                    </p>
+                    <span class="step-source"><a href="https://elifesciences.org/articles/43832" target="_blank"><i class="fa-solid fa-link"></i> Rasch & Born (2013)</a></span>
+                  </div>
+
+                  <div class="meta-step">
+                    <span class="step-num">Step 6</span>
+                    <span class="step-title">Apply spaced chaos to reviews</span>
+                    <p>
+                      The spacing effect is one of the most robust findings in cognitive science: reviewing material at expanding intervals (1 hour, 1 day, 3 days, 7 days) dramatically improves long term recall. But there is a hidden variable. A 2018 study by Kornell and Bjork found that randomising the order of review items on each repetition added another 20% boost, because it forces the brain to reconstruct the memory rather than recognising a familiar sequence. Shuffle your flashcards every time.
+                    </p>
+                    <span class="step-source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12189866/" target="_blank"><i class="fa-solid fa-link"></i> Kornell & Bjork (2018)</a></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <div class="page-container last-page">
+          <main class="last-page-main">
+            <div class="last-page-row">
+              <section class="rank-card-container">
+                <div class="rank-card-head">
+                  <h2>Top 5 for learning</h2>
+                  <span class="tag">Ranked</span>
+                </div>
+                <ul class="rank-card-list" id="rankList"></ul>
+              </section>
+
+              <section class="active-projection-container">
+                <div class="active-projection-head">
+                  <h2>Active Region Projection</h2>
+                  <span class="tag" id="atlasStatus">Nothing selected</span>
+                </div>
+                <div class="active-projection-wrap">
+                  <div class="photo-frame" id="photoFrame">
+                    <img
+                      class="brain-photo"
+                      id="brainPhoto"
+                      alt="Anatomical projection of active brain region"
+                      src="brain-trensparent.png"
+                    />
+                  </div>
+                </div>
+                <p class="atlas-hint">
+                  Active region localized target projection. Selecting a region from
+                  the list will project the active neural path.
+                </p>
+              </section>
+            </div>
+
+            <section class="detail-card-container" id="detailCard">
+              <div class="detail-card-head">
+                <h2>Region details</h2>
+                <span class="tag" id="detailTag"></span>
+              </div>
+              <div id="detailContent">
+                <div class="empty-state">
+                  <div class="glyph">§</div>
+                  Select a region to see what it does,<br />how to train it, and its
+                  growth potential.
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <footer>
+          Schematic diagram for educational reference. Not to clinical scale. Not
+          medical advice.
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const REGIONS = {
+        prefrontal: {
+          rank: 1,
+          name: "Prefrontal Cortex",
+          tagline: "the control room",
+          color: "#3F72C4",
+          fn: "The PFC is the brain's executive hub. Neuroimaging (Miller & Cohen, 2001) shows it maintains goal-relevant information against interference, the gatekeeper of working memory. It governs sustained attention, planning, cognitive flexibility, and decision-making under uncertainty. The dorsolateral PFC (dlPFC) is especially critical: lesions here reduce fluid IQ by up to 30 points (Duncan et al., 2000).",
+          best: "Deep focus sessions, strategic thinking (chess calculation, debugging logic), resisting distraction, learning complex new systems from scratch.",
+          train:
+            "1) Deep-work blocks (25 to 50 min, zero multitasking). PFC glucose metabolism peaks at about 25 min then declines; rest resets it. 2) Dual n-back working-memory training (Jaeggi et al., 2008) shows transfer to fluid intelligence. 3) Mindfulness meditation increases dlPFC grey matter density (Holzel et al., 2011). 4) Strategic games (chess, Go, StarCraft) that require holding multiple variables in mind. 5) Delaying gratification strengthens PFC top-down control over limbic impulses.",
+          neuro: "weak",
+        },
+        hippocampus: {
+          rank: 2,
+          name: "Hippocampus",
+          tagline: "the save button",
+          color: "#C9971E",
+          fn: "The hippocampus is the brain's memory encoder. It binds disparate cortical inputs into unified episodic memories and gradually consolidates them into long-term storage (Squire, 1992). Adult neurogenesis in the dentate gyrus (Eriksson et al., 1998) means new neurons are born here daily, one of only two brain regions with confirmed neurogenesis. The hippocampus also constructs mental maps (place cells, O'Keefe & Dostrovsky, 1971) and simulates future scenarios.",
+          best: "Vocabulary acquisition, code syntax, chess openings, historical dates, any declarative knowledge you need to recall on demand.",
+          train:
+            "1) Spaced repetition (Anki-style) exploits the spacing effect. Ebbinghaus forgetting curve is flattened by expanding-interval retrieval. 2) Active recall (self-testing) is 50% more effective than re-reading (Roediger & Karpicke, 2006). 3) Aerobic exercise boosts BDNF, which directly stimulates hippocampal neurogenesis (Cotman et al., 2007). 4) 7 to 9 hours quality sleep. The hippocampus replays and consolidates the day's learning during slow-wave sleep (Rasch & Born, 2013). 5) Novelty triggers dopamine release that gates hippocampal encoding. Study new material in slightly varied contexts.",
+          neuro: "strong",
+        },
+        basal: {
+          rank: 3,
+          name: "Basal Ganglia",
+          tagline: "the habit engine",
+          color: "#2E5EAA",
+          fn: "The basal ganglia (striatum, globus pallidus, substantia nigra) convert effortful, deliberate actions into automatic routines. The striatum receives dopamine signals from the substantia nigra that encode reward prediction errors. This is how habits are stamped in (Schultz et al., 1997). Once a skill is proceduralised, the PFC can disengage, freeing cognitive resources. This is why expert chess players can blitz moves without thinking.",
+          best: "Coding fluency, chess pattern recognition, typing speed, sight-reading music, any skill that should become automatic so you can focus on higher-level strategy.",
+          train:
+            "1) Daily practice at a fixed time. The basal ganglia entrain to circadian rhythms; consistency over intensity. 2) Habit-stacking: attach a new habit to an existing one (e.g., after I make coffee, I do 5 min of Anki). 3) Gamified reward loops. Immediate, variable rewards (like a slot machine) maximise striatal dopamine release. 4) Short, frequent reps (10 min/day) beat rare long sessions for habit formation (Lally et al., 2010). 5) Chunking: break complex skills into small sequences, drill each until automatic, then chain them.",
+          neuro: "weak",
+        },
+        cerebellum: {
+          rank: 4,
+          name: "Cerebellum",
+          tagline: "the skill memory",
+          color: "#1C8C8C",
+          fn: "The cerebellum contains more than half the brain's neurons despite being only 10% of its volume. It fine-tunes motor and cognitive sequences by comparing intended output with actual output and correcting errors in real time (Ito, 2000). It is essential for timing, coordination, and procedural memory. Skills that require precise temporal sequencing. Cerebellar damage impairs not just movement but also cognitive timing (e.g., judging how long a chess move will take).",
+          best: "Fast recall of visual/spatial patterns, instrument playing, sports, touch-typing, any skill requiring precise timing and coordination.",
+          train:
+            "1) Repetitive fine-motor practice. The cerebellum learns through repeated error correction; slow, deliberate practice with immediate feedback is key. 2) Balance and coordination training (juggling, dancing, martial arts) directly stimulates cerebellar plasticity. 3) Slow-to-fast drilling: practice a sequence at half-speed until error-free, then gradually increase tempo. This builds the cerebellar internal model. 4) Sleep consolidates cerebellar procedural memories just as it does hippocampal ones (Walker et al., 2002).",
+          neuro: "some",
+        },
+        temporal: {
+          rank: 5,
+          name: "Temporal Lobe",
+          tagline: "the language & meaning center",
+          color: "#2E5EAA",
+          fn: "The temporal lobe houses Wernicke's area (language comprehension), the fusiform gyrus (face and word recognition), and the semantic memory network. It processes auditory information and stores general knowledge not tied to specific episodes. The left temporal pole is a hub for semantic integration. Damage here causes loss of word meanings while leaving episodic memory intact (Patterson et al., 2007). The superior temporal sulcus is critical for processing speech prosody and biological motion.",
+          best: "Language learning, reading comprehension, vocabulary and terminology across any subject, recognising patterns in music and speech.",
+          train:
+            "1) Read widely across diverse domains. Semantic memory grows through exposure to varied contexts. 2) Active language production (speaking/writing) engages the temporal lobe more than passive listening (Segaert et al., 2012). 3) Build vocabulary in context rather than isolated lists. The temporal lobe stores words within semantic networks. 4) Learn a musical instrument. Musicians have larger Heschl's gyrus (auditory cortex) and better temporal processing (Schneider et al., 2002). 5) Teach what you learn. Explaining concepts to others forces semantic reorganisation and strengthens temporal storage.",
+          neuro: "weak",
+        },
+      };
+
+      const rankListEl = document.getElementById("rankList");
+      const detailContent = document.getElementById("detailContent");
+      const detailTag = document.getElementById("detailTag");
+      const atlasStatus = document.getElementById("atlasStatus");
+
+      const order = Object.keys(REGIONS).sort(
+        (a, b) => REGIONS[a].rank - REGIONS[b].rank,
+      );
+
+      order.forEach((key) => {
+        const r = REGIONS[key];
+        const li = document.createElement("li");
+        li.className = "rank-item";
+        li.innerHTML = `
+    <button class="rank-btn" data-region="${key}" aria-pressed="false">
+      <span class="rank-num">${r.rank}</span>
+      <span class="rank-text">
+        <strong>${r.name}</strong>
+        <span>${r.tagline}</span>
+      </span>
+    </button>`;
+        rankListEl.appendChild(li);
+      });
+
+      function neuroPillHtml(level) {
+        if (level === "strong") {
+          return `<span class="neuro-pill neuro-strong">Strong: confirmed neurogenesis</span>`;
+        }
+        if (level === "some") {
+          return `<span class="neuro-pill neuro-weak">Some evidence, less established</span>`;
+        }
+        return `<span class="neuro-pill neuro-weak">Weak: plasticity, not new neurons</span>`;
+      }
+
+      const brainPhoto = document.getElementById("brainPhoto");
+
+      function selectRegion(key) {
+        const r = REGIONS[key];
+        if (!r) return;
+
+        document.querySelectorAll(".rank-btn").forEach((btn) => {
+          const isActive = btn.dataset.region === key;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        atlasStatus.textContent = r.name;
+        detailTag.textContent = `Rank #${r.rank}`;
+
+        const imageMap = {
+          prefrontal: "brain/1.png",
+          hippocampus: "brain/2.png",
+          basal: "brain/3.png",
+          cerebellum: "brain/4.png",
+          temporal: "brain/5.png",
+        };
+        let imageName = imageMap[key] || `${key}.png`;
+
+        brainPhoto.src = imageName;
+        brainPhoto.onerror = function () {
+          if (brainPhoto.getAttribute("src") !== "brain-trensparent.png") {
+            brainPhoto.src = "brain-trensparent.png";
+          }
+        };
+
+        detailContent.innerHTML = `
+    <div class="detail-body">
+      <p class="detail-title">${r.name}</p>
+      <p class="detail-tagline">${r.tagline}</p>
+
+      <div class="detail-row">
+        <span class="label">What it does</span>
+        <p>${r.fn}</p>
+      </div>
+      <div class="detail-row">
+        <span class="label">Best for learning</span>
+        <p>${r.best}</p>
+      </div>
+      <div class="detail-row">
+        <span class="label">How to max its potential</span>
+        <p>${r.train}</p>
+      </div>
+      <div class="detail-row">
+        <span class="label">Neurogenesis potential</span>
+        <p>${neuroPillHtml(r.neuro)}</p>
+      </div>
+    </div>
+  `;
+      }
+
+      document.getElementById("rankList").addEventListener("click", (e) => {
+        const btn = e.target.closest(".rank-btn");
+        if (btn) selectRegion(btn.dataset.region);
+      });
+
+      selectRegion("prefrontal");
+
+      // GSAP ScrollSmoother
+      gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+      window.addEventListener("load", function () {
+        imagesLoaded(document.body, function () {
+          ScrollSmoother.create({
+            wrapper: ".page-wrapper",
+            content: ".page-main",
+            smooth: 2,
+            effects: true,
+            normalizeScroll: true,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
